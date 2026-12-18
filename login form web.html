@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login Form</title>
+<meta name="claude:search" content="A centered login form card with a purple-to-blue gradient border. It has username and password fields with small icons, a Forgot password link, a pill-shaped gradient LOGIN button, round Facebook, Twitter and Google sign-up buttons, and a SIGN UP link. Uses Poppins font and Font Awesome icons on a soft lavender background.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fbe3e6, #e3dcf5);
+  padding: 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 400px;
+  padding: 4px;
+  border-radius: 14px;
+  background: linear-gradient(to bottom, #c471ed, #12c2e9);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.login-box {
+  background: #fff;
+  border-radius: 11px;
+  padding: 40px 32px 32px;
+}
+
+.login-box h2 {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.field {
+  margin-bottom: 24px;
+}
+
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding: 6px 0;
+  transition: border-color 0.3s;
+}
+
+.input-wrap:focus-within {
+  border-color: #c471ed;
+}
+
+.input-wrap i {
+  width: 28px;
+  color: #999;
+  font-size: 1.1rem;
+}
+
+.input-wrap input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 0.95rem;
+  padding: 6px 0;
+}
+
+.forgot {
+  text-align: right;
+  margin: -10px 0 26px;
+}
+
+.forgot a {
+  font-size: 0.78rem;
+  color: #777;
+  text-decoration: none;
+}
+
+.forgot a:hover {
+  text-decoration: underline;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 25px;
+  color: #fff;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: linear-gradient(to right, #12c2e9, #c471ed, #f64f59);
+  background-size: 200% auto;
+  transition: background-position 0.5s, transform 0.2s;
+}
+
+.login-btn:hover {
+  background-position: right center;
+  transform: translateY(-1px);
+}
+
+.or {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #777;
+  margin: 30px 0 14px;
+}
+
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.social a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.social a:hover {
+  transform: scale(1.12);
+}
+
+.facebook { background: #3b5998; }
+.twitter  { background: #00aced; }
+.google   { background: #dd4b39; }
+
+.signup {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.signup .or {
+  margin: 0 0 6px;
+}
+
+.signup a {
+  font-size: 0.85rem;
+  color: #333;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.signup a:hover {
+  color: #c471ed;
+}
+
+#msg {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #2e8b57;
+  min-height: 1.2em;
+  margin-top: 14px;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <form class="login-box" id="loginForm" autocomplete="off">
+    <h2>Login</h2>
+
+    <div class="field">
+      <label for="username">Username</label>
+      <div class="input-wrap">
+        <i class="fa fa-user-o" aria-hidden="true"></i>
+        <input type="text" id="username" placeholder="Type your username" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="input-wrap">
+        <i class="fa fa-lock" aria-hidden="true"></i>
+        <input type="password" id="password" placeholder="Type your password" required>
+      </div>
+    </div>
+
+    <div class="forgot"><a href="#">Forgot password?</a></div>
+
+    <button type="submit" class="login-btn">Login</button>
+    <div id="msg" role="status"></div>
+
+    <p class="or">Or Sign Up Using</p>
+    <div class="social">
+      <a href="#" class="facebook" aria-label="Facebook"><i class="fa fa-facebook"></i></a>
+      <a href="#" class="twitter" aria-label="Twitter"><i class="fa fa-twitter"></i></a>
+      <a href="#" class="google" aria-label="Google"><i class="fa fa-google"></i></a>
+    </div>
+
+    <div class="signup">
+      <p class="or">Or Sign Up Using</p>
+      <a href="#">Sign Up</a>
+    </div>
+  </form>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', function (e) {
+  e.preventDefault()
+  var user = document.getElementById('username').value
+  document.getElementById('msg').textContent = 'Welcome, ' + user + '! (demo only)'
+})
+document.querySelectorAll('a[href="#"]').forEach(function (a) {
+  a.addEventListener('click', function (e) { e.preventDefault() })
+})
+</script>
+</body>
+</html>
