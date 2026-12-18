@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expanding Image Panels</title>
+<meta name="claude:search" content="An interactive gallery of five tall rounded image panels. Clicking a small panel expands it into a large landscape card with a caption while the others shrink. Pastel pink page with illustrated landscapes: coastal bridge, autumn forest, beach, harbor city and mountains. Also called an expanding cards or image accordion.">
+<style>
+:root{--ink:#2b3a67;--green:#5b9a5b;--bg1:#fbe3e6;--bg2:#e9e4f3}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",system-ui,sans-serif;color:#222;background:linear-gradient(160deg,var(--bg1),var(--bg2));display:flex;flex-direction:column;align-items:center;padding:28px 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{text-align:center;margin-bottom:22px}
+h1{margin:0;font-size:clamp(1.5rem,4vw,2.4rem);color:var(--ink)}
+h2{margin:6px 0 0;font-size:clamp(1.1rem,2.6vw,1.6rem);color:var(--green)}
+</style>
+<header>
+  <h1>Advanced CSS and basic JavaScript</h1>
+  <h2>Experiment 1</h2>
+</header>
+
+<style>
+.container{display:flex;gap:10px;width:min(1100px,100%);height:min(62vh,520px);min-height:300px;padding:14px;background:rgba(255,255,255,.75);border-radius:14px}
+.panel{position:relative;flex:1;min-width:0;border-radius:60px;overflow:hidden;cursor:pointer;transition:flex .6s ease,border-radius .6s ease;outline-offset:3px}
+.panel svg{position:absolute;inset:0;width:100%;height:100%}
+.panel h3{position:absolute;left:22px;bottom:18px;margin:0;color:#fff;font-size:1.1rem;font-weight:600;white-space:nowrap;opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+.panel.active{flex:6;border-radius:28px;cursor:default}
+.panel.active h3{opacity:1;transform:none;transition-delay:.3s}
+.panel:not(.active):hover{filter:brightness(1.07)}
+.panel:focus-visible{outline:3px solid var(--ink)}
+@media (max-width:560px){.container{gap:6px;padding:8px}.panel{border-radius:30px}.panel h3{font-size:.9rem;left:14px}}
+</style>
+<div class="container" id="container">
+
+  <div class="panel" tabindex="0" role="button" aria-label="Coastal Bridge">
+    <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb4d8"/><stop offset="1" stop-color="#f4d9cf"/></linearGradient></defs>
+      <rect width="800" height="500" fill="url(#g1)"/>
+      <ellipse cx="520" cy="130" rx="130" ry="26" fill="#fff" opacity=".6"/>
+      <rect y="250" width="800" height="250" fill="#4e8fb0"/>
+      <path d="M0 250 Q120 230 260 270 L260 500 L0 500Z" fill="#6b7a5a"/>
+      <path d="M0 330 Q150 300 300 350 L300 500 L0 500Z" fill="#4c5b3b"/>
+      <rect x="0" y="300" width="560" height="14" fill="#8a6f58"/>
+      <g fill="#8a6f58"><rect x="60" y="314" width="12" height="120"/><rect x="200" y="314" width="12" height="150"/><rect x="340" y="314" width="12" height="90"/><rect x="470" y="314" width="12" height="60"/></g>
+      <path d="M0 500 Q200 410 420 440 T800 440 V500Z" fill="#f2e3d5" opacity=".85"/>
+    </svg>
+    <h3>Coastal Bridge</h3>
+  </div>
+
+  <div class="panel" tabindex="0" role="button" aria-label="Autumn Forest">
+    <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ecef"/><stop offset="1" stop-color="#f3d9a4"/></linearGradient></defs>
+      <rect width="800" height="500" fill="url(#g2)"/>
+      <g fill="#d6892b" opacity=".85"><ellipse cx="200" cy="260" rx="120" ry="90"/><ellipse cx="560" cy="250" rx="150" ry="100"/><ellipse cx="400" cy="300" rx="130" ry="80" fill="#e8b23c"/></g>
+      <g stroke="#6a5a4d" stroke-width="9" stroke-linecap="round"><path d="M120 480V60"/><path d="M300 480V40"/><path d="M470 480V90"/><path d="M660 480V50"/><path d="M300 150l-50-50M300 110l45-45M120 200l-40-45M660 180l40-50"/></g>
+      <path d="M330 500Q420 400 520 330Q600 300 800 310V500Z" fill="#9aa0a3"/>
+      <path d="M0 500V430Q200 400 330 500Z" fill="#c9a24a"/>
+    </svg>
+    <h3>Autumn Forest</h3>
+  </div>
+
+  <div class="panel" tabindex="0" role="button" aria-label="Quiet Beach">
+    <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dfe9"/><stop offset="1" stop-color="#f7c9a5"/></linearGradient></defs>
+      <rect width="800" height="500" fill="url(#g3)"/>
+      <ellipse cx="300" cy="150" rx="200" ry="30" fill="#fff" opacity=".6"/>
+      <rect y="240" width="800" height="130" fill="#4aa3b5"/>
+      <path d="M0 370Q200 330 400 365T800 350V500H0Z" fill="#efdcc8"/>
+      <path d="M0 400Q200 365 400 395T800 385" stroke="#fff" stroke-width="8" fill="none" opacity=".8"/>
+      <path d="M0 450Q250 420 500 445T800 435V500H0Z" fill="#e3c9ac"/>
+    </svg>
+    <h3>Quiet Beach</h3>
+  </div>
+
+  <div class="panel" tabindex="0" role="button" aria-label="Harbor City">
+    <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8ac0"/><stop offset="1" stop-color="#8cc7e0"/></linearGradient></defs>
+      <rect width="800" height="500" fill="url(#g4)"/>
+      <g fill="#8a6a63"><rect x="250" y="190" width="50" height="130"/><rect x="305" y="150" width="40" height="170"/><rect x="350" y="210" width="70" height="110"/><rect x="425" y="230" width="60" height="90"/><rect x="490" y="200" width="45" height="120"/></g>
+      <g fill="#ffe9a8" opacity=".8"><rect x="260" y="205" width="8" height="10"/><rect x="278" y="230" width="8" height="10"/><rect x="316" y="175" width="8" height="10"/><rect x="316" y="215" width="8" height="10"/><rect x="366" y="235" width="8" height="10"/></g>
+      <rect y="320" width="800" height="180" fill="#1c5f8d"/>
+      <rect y="318" width="800" height="12" fill="#d9e4ea"/>
+      <path d="M0 420Q200 400 400 425T800 415" stroke="#fff" stroke-width="4" fill="none" opacity=".4"/>
+    </svg>
+    <h3>Harbor City</h3>
+  </div>
+
+  <div class="panel active" tabindex="0" role="button" aria-label="Mountains and Clouds">
+    <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cb9d8"/><stop offset="1" stop-color="#cfe0ea"/></linearGradient>
+        <linearGradient id="g5b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e4f86"/><stop offset="1" stop-color="#1b3562"/></linearGradient>
+      </defs>
+      <rect width="800" height="500" fill="url(#g5)"/>
+      <ellipse cx="230" cy="130" rx="70" ry="28" fill="#f6c9c9" opacity=".9"/>
+      <ellipse cx="250" cy="112" rx="40" ry="22" fill="#fbd8d4"/>
+      <ellipse cx="600" cy="90" rx="190" ry="10" fill="#fff" opacity=".55"/>
+      <path d="M0 330L90 255 150 290 230 230 300 285 380 215 450 280 540 195 620 175 700 235 800 255V500H0Z" fill="#e7a4a0"/>
+      <path d="M380 215L450 280 420 300 390 260Z M540 195L620 175 600 230 560 250Z M620 175L700 235 650 240Z" fill="#fff" opacity=".85"/>
+      <path d="M0 360L120 320 200 345 330 300 470 345 600 310 720 340 800 320V500H0Z" fill="#e9a58f" opacity=".75"/>
+      <path d="M0 410L140 380 280 405 430 375 590 410 720 385 800 400V500H0Z" fill="url(#g5b)"/>
+    </svg>
+    <h3>Mountains - Clouds</h3>
+  </div>
+
+</div>
+
+<style>
+.hint{margin:22px 0 0;max-width:1100px;width:100%;font-size:1.05rem;line-height:1.6;color:#222}
+.hint small{display:block;margin-top:8px;color:#6a6a7a;font-size:.8rem}
+</style>
+<p class="hint">Click on the small image and it will expand.<br>It requires CSS and JavaScript.
+<small>Illustrated landscapes stand in for photos. To use real photos, replace each panel's SVG with an &lt;img&gt; (object-fit: cover).</small></p>
+
+<script>
+const panels = document.querySelectorAll('.panel');
+function activate(p){
+  panels.forEach(x => x.classList.toggle('active', x === p));
+}
+panels.forEach(p => {
+  p.addEventListener('click', () => activate(p));
+  p.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(p); }
+  });
+});
+</script>
+</body>
+</html>
